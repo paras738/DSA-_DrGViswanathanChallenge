@@ -1,32 +1,31 @@
 class Solution {
-    public void rotate(int[] nums, int k) {
-           
-          k=k%nums.length;
-           rotation(0,nums.length-1,nums);
-           rotation(0,k-1,nums);
-           rotation(k,nums.length-1,nums);
 
+    public void reverse(int start, int end, int nums[]) {
 
+        while (start < end) {
 
+            int temp = nums[start];
+            nums[start] = nums[end];
+            nums[end] = temp;
+
+            start++;
+            end--;
+        }
     }
 
+    public void rotate(int[] nums, int k) {
 
+        int n = nums.length;
 
-     public void rotation(int start,int end,int nums[])
-           {
-            while(start<end)
-            {
-                int temp=nums[start];
-                nums[start]=nums[end];
-                nums[end]=temp;
+        k = k % n;
 
-                start++;
-                end--;
-            }
+        // Step 1: Reverse complete array
+        reverse(0, n - 1, nums);
 
-            
-           }
+        // Step 2: Reverse first k elements
+        reverse(0, k - 1, nums);
 
-
-   
+        // Step 3: Reverse remaining elements
+        reverse(k, n - 1, nums);
+    }
 }
