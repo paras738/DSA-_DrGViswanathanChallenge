@@ -1,21 +1,32 @@
 class Solution {
-    public int removeDuplicates(int[] nums) {
+    public int removeDuplicates(int[] arr) {
         
-        int j=0;
-       for(int i=1;i<nums.length;i++)
+       
+       int i=0;
+       int j=1;
+       int k=0;
+       while(j<arr.length)
        {
-              if(nums[i]==nums[j])     
-              {
-                nums[j]=nums[i];
+         if(arr[i]!=arr[j])
+         {
+            
+            i++;
+            arr[i]=arr[j];
+            
+            
+           
+            j++;
+            k++;
+         }
 
-              }
-              else
-              {
-                j++;
-                nums[j]=nums[i];
-        
-              }
+         else
+         { 
+
+             j++;
+              
+            
+         }
        }
        
- return j+1;}
+ return k+1;}
 }
